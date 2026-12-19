@@ -37,7 +37,7 @@ fn test_enum_into() {
     }
 
     assert_eq!(42, Number::Integer(42).into());
-    assert_eq!(3, Number::Float(3.14).into());
+    assert_eq!(3, Number::Float(3.7).into());
     assert_eq!(0, Number::Null.into());
     assert_eq!(15, Number::Stringify("15").into());
 }

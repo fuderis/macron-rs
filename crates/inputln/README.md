@@ -14,7 +14,9 @@ Reads user input line from the console.
 
 ## Examples
 
-```rust
+```rust,no_run
+use macron_inputln::inputln;
+
 let input = inputln!("Enter word 'Test': ");
 assert_eq!(input, "Test");
 ```

@@ -102,7 +102,7 @@ pub fn impl_error(input: TokenStream) -> TokenStream {
 
 fn is_option_type(ty: &syn::Type) -> bool {
     if let syn::Type::Path(type_path) = ty {
-        type_path.path.segments.last().map_or(false, |seg| seg.ident == "Option")
+        type_path.path.segments.last().is_some_and(|seg| seg.ident == "Option")
     } else {
         false
     }

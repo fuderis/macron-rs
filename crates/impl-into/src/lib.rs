@@ -160,6 +160,7 @@ pub fn impl_into(input: TokenStream) -> TokenStream {
     }
 }
 
+#[allow(clippy::large_enum_variant)]
 enum AttrValue {
     Custom { ty: syn::Type, expr: TokenStream2 },
     Skip,

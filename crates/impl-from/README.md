@@ -16,8 +16,10 @@ The implementation of trait [From](std::convert::From).
 
 ### Struct
 ```rust
+use macron_impl_from::From;
+
 #[derive(From, Debug, PartialEq)]
-#[from(&str, expr = value.to_string().into())]
+#[from(&str, expr = value.to_string())]
 pub struct Email(String);
 
 assert_eq!(
@@ -28,6 +30,8 @@ assert_eq!(
 
 ### Enum
 ```rust
+use macron_impl_from::From;
+
 #[derive(From, Debug, PartialEq)]
 pub enum Value {
     Integer(i32),
@@ -45,7 +49,7 @@ pub enum Value {
 }
 
 assert_eq!(Value::Integer(42), 42.into());
-assert_eq!(Value::Float(3.14), 3.14.into());
+assert_eq!(Value::Float(2.5), 2.5.into());
 assert_eq!(Value::Null, ().into());
 assert_eq!(Value::String("test".to_string()), "test".into());
 ```

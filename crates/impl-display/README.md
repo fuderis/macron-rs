@@ -17,6 +17,8 @@ The implementation of trait [Display](std::fmt::Display).
 
 ### Struct
 ```rust
+use macron_impl_display::Display;
+
 #[derive(Display)]
 struct Test;
 assert_eq!(Test {}.to_string(), "Test");
@@ -40,12 +42,14 @@ assert_eq!(
 
 ### Enum
 ```rust
+use macron_impl_display::Display;
+
 #[derive(Display)]
 #[display(rename_all = "lowercase")]
 enum Animals {
     Dog,
 
-    Cat(&'static str'),
+    Cat(&'static str),
 
     #[display(fmt = "It's {0} tiger")]
     Tiger(&'static str, u8),

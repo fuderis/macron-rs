@@ -3,7 +3,7 @@ name = "macron"
 description = "Comprehensive Rust macros toolkit for everyday development tasks. Includes convenient string formatting (str!), regex pattern matching (re!), streamlined collection creation, and custom derive macros for Display, Error, From, and Into traits. Boost your productivity with intuitive syntax and simplify your codebase while maintaining performance and safety. Perfect for both small projects and large-scale applications."
 keywords = ["macros", "macro", "proc", "derive", "declarative"]
 categories = ["development-tools", "rust-patterns"]
-version = "0.8.1"
+version = "0.8.2"
 license = "MIT"
 authors = ["Bulat Sh. <synapdrake@ya.ru>"]
 repository = "https://github.com/fuderis/macron-rs"
@@ -19,28 +19,27 @@ resolver = "3"
 proc-macro2 = "1.0.95"
 quote = "1.0.39"
 syn = { version = "2.0.100", features = ["parsing", "full"] }
-darling = "0.23.0"
 heck = "0.5.0"
 
 [dependencies]
-macron-path = { version = "0.3.3", optional = true }
-macron-collections = { version = "0.1.6", optional = true }
-macron-impl-display = { version = "0.5.0", optional = true }
-macron-impl-error = { version = "0.1.3", optional = true }
-macron-impl-from = { version = "0.3.0", optional = true }
-macron-impl-into = { version = "0.3.0", optional = true }
-macron-regex = { version = "0.1.2", optional = true }
-macron-str = { version = "0.1.1", optional = true }
-macron-input = { version = "0.1.0", optional = true }
-macron-inputln = { version = "0.1.1", optional = true }
+macron-path = { version = "0.4.0", path = "crates/path", optional = true }
+macron-collections = { version = "0.1.6", path = "crates/collections", optional = true }
+macron-impl-display = { version = "0.6.0", path = "crates/impl-display", optional = true }
+macron-impl-error = { version = "0.2.0", path = "crates/impl-error", optional = true }
+macron-impl-from = { version = "0.4.0", path = "crates/impl-from", optional = true }
+macron-impl-into = { version = "0.4.0", path = "crates/impl-into", optional = true }
+macron-regex = { version = "0.1.2", path = "crates/regex", optional = true }
+macron-str = { version = "0.1.1", path = "crates/str", optional = true }
+macron-input = { version = "0.1.1", path = "crates/input", optional = true }
+macron-inputln = { version = "0.1.1", path = "crates/inputln", optional = true }
 async-recursion = { version = "1.1.1", optional = true }
 async-trait = { version = "0.1.91", optional = true }
 
 [features]
-full = ["path", "string", "input", "collections", "derive", "async"]
+full = ["path", "string", "regex", "input", "collections", "derive", "async"]
 path = ["dep:macron-path"]
 string = ["dep:macron-str"]
-regex = ["dep:macron-regex"]
+regex = ["dep:macron-regex", "macron-regex/regex"]
 input = ["dep:macron-input", "dep:macron-inputln"]
 collections = ["dep:macron-collections"]
 derive = ["dep:macron-impl-display", "dep:macron-impl-error", "dep:macron-impl-from", "dep:macron-impl-into"]

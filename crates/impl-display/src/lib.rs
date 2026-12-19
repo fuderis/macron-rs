@@ -1,3 +1,5 @@
+#![doc = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/README.md"))]
+
 use heck::{
     ToKebabCase, ToLowerCamelCase, ToPascalCase, ToShoutyKebabCase, ToShoutySnakeCase, ToSnakeCase,
     ToUpperCamelCase,
@@ -163,8 +165,7 @@ pub fn impl_display(input: TokenStream) -> TokenStream {
                 let field_bindings = st
                     .fields
                     .iter()
-                    .enumerate()
-                    .filter_map(|(_i, f)| {
+                    .filter_map(|f| {
                         f.ident.as_ref().map(|ident| {
                             quote! { let #ident = &self.#ident; }
                         })

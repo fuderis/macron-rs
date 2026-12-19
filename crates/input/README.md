@@ -14,7 +14,9 @@ Reads user input lines from the console.
 
 ## Examples
 
-```rust
+```rust,no_run
+use macron_input::input;
+
 let mut input = input!("Enter in order '0', '1', '2': ");
 
 for i in 0..=2 {

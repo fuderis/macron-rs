@@ -16,6 +16,8 @@ The implementation of trait [Into](std::convert::Into).
 
 ### Struct
 ```rust
+use macron_impl_into::Into;
+
 #[derive(Into, Debug, PartialEq)]
 pub struct Email(String);
 
@@ -27,6 +29,8 @@ assert_eq!("user@example.com", &email_str);
 
 ### Enum
 ```rust
+use macron_impl_into::Into;
+
 #[derive(Into)]
 pub enum Number {
     Integer(i32),
@@ -48,7 +52,7 @@ impl Number {
 }
 
 assert_eq!(42, Number::Integer(42).into());
-assert_eq!(3, Number::Float(3.14).into());
+assert_eq!(3, Number::Float(3.7).into());
 assert_eq!(0, Number::Null.into());
 assert_eq!(15, Number::Stringify("15").into());
 ```

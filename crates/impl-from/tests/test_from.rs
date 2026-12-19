@@ -4,7 +4,7 @@ use macron_impl_from::From;
 #[test]
 fn test_struct_from() {
     #[derive(From, Debug, PartialEq)]
-    #[from(&str, expr = value.to_string().into())]
+    #[from(&str, expr = value.to_string())]
     pub struct Email(String);
 
     assert_eq!(
@@ -32,7 +32,7 @@ fn test_enum_from() {
     }
 
     assert_eq!(Value::Integer(42), 42.into());
-    assert_eq!(Value::Float(3.14), 3.14.into());
+    assert_eq!(Value::Float(2.5), 2.5.into());
     assert_eq!(Value::Null, ().into());
     assert_eq!(Value::String("test".to_string()), "test".into());
 }

@@ -34,14 +34,13 @@ pub fn path(input: TokenStream) -> TokenStream {
 
             if path_normalized == "~" {
                 path_normalized = "$home".to_string();
-            } else if path_normalized.starts_with("~/") {
-                path_normalized = ::std::format!("$home/{}", &path_normalized[2..]);
+            } else if let Some(tail) = path_normalized.strip_prefix("~/").map(::std::borrow::ToOwned::to_owned) {
+                path_normalized = ::std::format!("$home/{}", tail);
             }
 
             if path_normalized == "$" {
                 ::std::env::current_exe().expect("Failed to get executable path")
-            } else if path_normalized.starts_with("$/") {
-                let rest = &path_normalized[2..];
+            } else if let Some(rest) = path_normalized.strip_prefix("$/") {
                 let mut p = ::std::env::current_exe()
                     .expect("Failed to get executable path")
                     .parent()
@@ -56,10 +55,9 @@ pub fn path(input: TokenStream) -> TokenStream {
                 let token = &path_normalized[1..token_end];
                 let rest = if token_end < path_normalized.len() { &path_normalized[token_end + 1..] } else { "" };
 
-                let (key, has_app) = if token.ends_with('$') {
-                    (&token[..token.len() - 1], true)
-                } else {
-                    (token, false)
+                let (key, has_app) = match token.strip_suffix('$') {
+                    ::std::option::Option::Some(key) => (key, true),
+                    ::std::option::Option::None => (token, false),
                 };
 
                 let mut base = match key {
@@ -239,14 +237,14 @@ fn parse_literal_path(lit_str: &syn::LitStr, args: Option<TokenStream2>) -> Toke
 
     if path_normalized == "~" {
         path_normalized = "$home".to_string();
-    } else if path_normalized.starts_with("~/") {
-        path_normalized = ::std::format!("$home/{}", &path_normalized[2..]);
+    } else if let Some(tail) = path_normalized.strip_prefix("~/").map(str::to_owned) {
+        path_normalized = ::std::format!("$home/{}", tail);
     }
 
     if path_normalized == "$" {
         return quote! { ::std::env::current_exe().expect("Failed to get executable path") };
-    } else if path_normalized.starts_with("$/") {
-        let rest_expr = make_rest_expr(&path_normalized[2..]);
+    } else if let Some(rest) = path_normalized.strip_prefix("$/") {
+        let rest_expr = make_rest_expr(rest);
         return quote! {{
             let mut p = ::std::env::current_exe()
                 .expect("Failed to get executable path")
@@ -269,10 +267,9 @@ fn parse_literal_path(lit_str: &syn::LitStr, args: Option<TokenStream2>) -> Toke
         ""
     };
 
-    let (key, has_app) = if token.ends_with('$') {
-        (&token[..token.len() - 1], true)
-    } else {
-        (token, false)
+    let (key, has_app) = match token.strip_suffix('$') {
+        Some(key) => (key, true),
+        None => (token, false),
     };
 
     let pkg_name = std::env::var("CARGO_PKG_NAME").unwrap_or_default();

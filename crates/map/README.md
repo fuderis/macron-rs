@@ -15,6 +15,8 @@ The key-value collection parser.
 ## Examples
 
 ```rust
+use macron_map::parse_map;
+
 let (k, v) = ("one", 1);
     
 let map = parse_map! {

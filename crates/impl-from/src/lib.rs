@@ -88,7 +88,7 @@ pub fn impl_from(input: TokenStream) -> TokenStream {
                      fields,
                      ..
                  }| {
-                    let parsed_attrs = read_attr_values(&attrs);
+                    let parsed_attrs = read_attr_values(attrs);
 
                     if parsed_attrs.iter().any(|a| matches!(a, AttrValue::Skip)) {
                         return quote! {};
@@ -307,6 +307,7 @@ enum CustomKind {
     Expr(syn::Expr),
 }
 
+#[allow(clippy::large_enum_variant)]
 enum AttrValue {
     Custom {
         source_ty: syn::Type,

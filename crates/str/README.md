@@ -16,6 +16,8 @@ Creates a new instance of [String](https://doc.rust-lang.org/stable/std/string/s
 ## Examples
 
 ```rust
+use macron_str::str;
+
 // simple string:
 let s = str!("Hello, World!");
 

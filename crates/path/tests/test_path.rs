@@ -1,7 +1,7 @@
 use macron_path::path;
 use std::path::PathBuf;
 
-pub const APP_NAME: &str = "ovsy";
+pub const APP_NAME: &str = env!("CARGO_PKG_NAME");
 
 #[test]
 fn test_bin_path() {

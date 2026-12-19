@@ -15,6 +15,8 @@ Creates a new instance of [Regex](https://docs.rs/regex/latest/regex/struct.Rege
 ## Examples
 
 ```rust
+use macron_regex::re;
+
 let re = re!(r"^Hello, \w+!$");
 
 assert!(re.is_match("Hello, World!"));

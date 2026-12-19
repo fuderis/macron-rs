@@ -1,5 +1,3 @@
-#![cfg(feature = "regex")]
-
 extern crate macron_regex;
 use macron_regex::re;
 

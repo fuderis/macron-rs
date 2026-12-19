@@ -11,4 +11,4 @@ readme = "README.md"
 edition = "2021"
 
 [dependencies]
-macron-map = "0.1.2"
+macron-map = { version = "0.1.2", path = "../map" }

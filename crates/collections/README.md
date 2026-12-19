@@ -16,6 +16,8 @@ Creates a new instance of std collections: HashMap, HashSet, BTreeMap, BTreeSet,
 
 **VecDeque**
 ```rust
+use macron_collections::*;
+
 let mut deque = vec_deque![1, 2, 3];
 
 assert_eq!(deque.len(), 3);
@@ -25,6 +27,8 @@ assert_eq!(deque.pop_back(), Some(3));
 
 **HashMap**
 ```rust
+use macron_collections::*;
+
 let key = "one";
 let val = 1;
 
@@ -41,6 +45,8 @@ assert_eq!(map.get("two"), Some(&2));
 
 **HashSet**
 ```rust
+use macron_collections::*;
+
 let set = hash_set![1, 2, 3];
 
 assert!(set.contains(&1));
@@ -49,6 +55,8 @@ assert!(set.contains(&2));
 
 **BTreeMap**
 ```rust
+use macron_collections::*;
+
 let key = "one";
 let val = 1;
 
@@ -65,6 +73,8 @@ assert_eq!(map.get("two"), Some(&2));
 
 **BTreeSet**
 ```rust
+use macron_collections::*;
+
 let set = btree_set![4, 5, 6];
 
 assert!(set.contains(&4));
@@ -73,6 +83,8 @@ assert!(set.contains(&5));
 
 **BinaryHeap**
 ```rust
+use macron_collections::*;
+
 let mut heap = binary_heap![3, 1, 2];
 
 assert_eq!(heap.pop(), Some(3));
@@ -82,6 +94,8 @@ assert_eq!(heap.pop(), Some(1));
 
 **LinkedList**
 ```rust
+use macron_collections::*;
+
 let mut list = linked_list![10, 20, 30];
 
 assert_eq!(list.len(), 3);

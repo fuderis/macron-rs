@@ -18,6 +18,8 @@ The implementation of trait [Error](std::error::Error).
 
 ### Struct
 ```rust
+use macron_impl_error::Error;
+
 #[derive(Debug, Error)]
 struct Error {
     source: Option<Box<dyn std::error::Error>>,
@@ -35,6 +37,8 @@ assert_eq!(format!("{err}"), "it's my custom error");
 
 ### Enum
 ```rust
+use macron_impl_error::Error;
+
 #[derive(Debug, Error)]
 enum Error {
     WithAnySource {
