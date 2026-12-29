@@ -193,7 +193,7 @@ pub fn path(input: TokenStream) -> TokenStream {
                     "videos" => {
                         let mut p = {
                             #[cfg(target_os = "windows")] { ::std::env::var("USERPROFILE").map(::std::path::PathBuf::from).expect("USERPROFILE not found") }
-                            #[cfg(not(target_os = "macos"))] { ::std::env::var("HOME").map(::std::path::PathBuf::from).expect("HOME not found") }
+                            #[cfg(not(target_os = "windows"))] { ::std::env::var("HOME").map(::std::path::PathBuf::from).expect("HOME not found") }
                         };
                         #[cfg(target_os = "macos")] { p.push("Movies"); }
                         #[cfg(not(target_os = "macos"))] { p.push("Videos"); }
